@@ -1,0 +1,18 @@
+import socket
+c = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+c.connect(('localhost', 12345))
+n = int(input("Enter number of frames: "))
+i = 0
+while i < n:
+    frame = str(i)
+    print("\nSending Frame:", frame)
+    c.send(frame.encode())
+    c.settimeout(7) 
+    try:
+        ack = c.recv(1024).decode()
+        if ack == "ACK":
+            print("ACK received for Frame", frame)
+            i += 1
+    except:
+        print("Timeout! Resending Frame", frame)
+c.close()
